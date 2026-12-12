@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
     EditText num1, num2;
-    Button add,sub,mul,div,history;
+    Button add,sub,mul,div,history,clear;
     TextView result;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
         div=findViewById(R.id.div);
         result=findViewById(R.id.result);
         history=findViewById(R.id.history);
+        clear=findViewById(R.id.clear);
 
         ArrayList<String> historyarray=new ArrayList<>();
         add.setOnClickListener(new View.OnClickListener() {
@@ -81,6 +82,15 @@ public class MainActivity extends AppCompatActivity {
                 result.setText(String.valueOf(rel));
                 historyarray.add(n1+"/"+n2+"="+rel);
             }
+        });
+        history.setOnClickListener(V->{
+            result.setText(String.valueOf(historyarray));
+
+        });
+        clear.setOnClickListener(v->{
+            result.setText("");
+            num1.setText("");
+            num2.setText("");
         });
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
